@@ -1,7 +1,7 @@
 all: view
 
-view: front_panel.v
-	iverilog nova_tb.v ../nova.v -o front.o
+view: front_panel.v nova_tb.v
+	iverilog -DSIM  nova_tb.v ../nova.v -o front.o
 	vvp front.o
 	gtkwave front.vcd panel.gtkw 
 

@@ -4,6 +4,7 @@
 // data display - LED to 3.3 volt pin goes to ground to turn it on - a one
 `include "../front_panel/front_panel.v"
 `include "../front_panel/D_mux.v"
+`include "../state_machine/state_machine.v"
 `include "../timing/MClock.v"
 `include "../alc/alc.v"
 
@@ -47,6 +48,7 @@ module nova (
   wire [9:0] SlowDiv, FastDiv;
   wire [ 9:0] cntr;
   wire [15:0] baud_count;
+  wire startd;
 
   MClock CLK (
       .reset(reset),
@@ -79,27 +81,47 @@ module nova (
   front_panel FP (
       .clk(clock),
       .reset(reset),
-      .fp_cont (fp_cont),
-      .fp_trigger (fp_trigger),
+      .fp_cont(fp_cont),
+      .fp_trigger(fp_trigger),
       .AC0_dep(AC0_dep),
       .AC1_dep(AC1_dep),
       .AC2_dep(AC2_dep),
       .AC3_dep(AC3_dep),
-      .Mreset(Mreset),
-      .start(start),
-      .cont(cont),
-      .deposit(deposit),
-      .deposit_next(deposit_next),
-      .exam(exam),
-      .exam_next(exam_next),
-      .memory_step(memory_step),
-      .inst_step(inst_step),
-      .program_load(program_load),
-      .triggerd(triggerd),
       .AC0_depd(AC0_depd),
       .AC1_depd(AC1_depd),
       .AC2_depd(AC2_depd),
-      .AC3_depd(AC3_depd)
+      .AC3_depd(AC3_depd),
+      .AC0_exam(AC0_exam),
+      .AC1_exam(AC1_exam),
+      .AC2_exam(AC2_exam),
+      .AC3_exam(AC3_exam),
+      .AC0_examd(AC0_examd),
+      .AC1_examd(AC1_examd),
+      .AC2_examd(AC2_examd),
+      .AC3_examd(AC3_examd),
+      .Mreset(Mreset),
+      .Mresetd(Mresetd),
+      .start(start),
+      .startd(startd),
+      .stop(stop),
+      .stopd(stopd),
+      .cont(cont),
+      .contd(contd),
+      .deposit(deposit),
+      .depositd(depositd),
+      .deposit_next(deposit_next),
+      .deposit_nextd(deposit_nextd),
+      .exam(exam),
+      .examd(examd),
+      .exam_next(exam_next),
+      .exam_nextd(exam_nextd),
+      .memory_step(memory_step),
+      .memory_stepd(memory_stepd),
+      .inst_step(inst_step),
+      .inst_stepd(inst_stepd),
+      .program_load(program_load),
+      .program_loadd(program_loadd),
+      .triggerd(trigger)
 
   );
 
@@ -117,6 +139,19 @@ module nova (
       .mout(mout),
       .dDisplay(data_disp)
   );
+  state_machine SM (
+      .reset(reset),
+      .clk(clock),
+      .trigger(trigger),
+      .inst_step(inst_stepd),
+      .memory_step(memory_stepd),
+      .stop(stopd),
+      .start(startd),
+      .cont(contd),
+      .Mreset(Mresetd),
+      .instruction(instruction)
+  );
+
 
 
 endmodule

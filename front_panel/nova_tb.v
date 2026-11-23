@@ -81,8 +81,6 @@ nova UUT (
 
     $dumpfile("front.vcd");
     $dumpvars(0, UUT);
-    #1 reset <= 1;
-    #50 reset <= 0;
     #1 AC0_exam <= 0;
     #1 AC1_exam <= 0;
     #1 AC2_exam <= 0;
@@ -91,6 +89,8 @@ nova UUT (
     #1 AC1_dep <= 0;
     #1 AC2_dep <= 0;
     #1 AC3_dep <= 0;
+    #1 Mreset <= 0;
+    #1 stop <= 0;
     #1 start <= 0;
     #1 cont <= 0;
     #1 deposit <= 0;
@@ -103,10 +103,44 @@ nova UUT (
     #1 reset <= 0;
     #1 reset <= 1;
     #20 reset <= 0;
+    #1000; 
+    
+    #3000000 Mreset <= 1;
+    #100 Mreset <= 0;
+    #3000010 start <= 1;
+    #100 start  <= 0;
 
-    #1 exam <= 1;
+    #1000 $finish;   //XXXXXXXXXXXX
+    #3000000 cont <= 1;
+    #100 cont <= 0;
+
+    #3000000 deposit <= 1;
+    #100 deposit <= 0;
+
+    #3000000 deposit_next <= 1;
+    #100 deposit_next <= 0;
+
+
+    #3000000 exam <= 1;
     #100 exam <= 0;
-    #1000 $finish;
+
+    #3000000 exam_next <= 1;
+    #100 exam_next <= 0;
+
+    #3000000 memory_step  <= 1;
+    #100 memory_step <= 0;
+
+    #3000000 inst_step <= 1;
+    #100 inst_step <= 0;
+    
+    #3000000 stop <= 1;
+    #100 stop <= 0;
+
+    #3000000 program_load <= 1;
+    #100 program_load <= 0;
+    
+
+    #1000000 $finish;
   end
 
 endmodule

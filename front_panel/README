@@ -6,6 +6,22 @@ AC0(1,2,3) examing.  pressing these shows the the ac in the data display, it onl
 
 D_mux display AC0(1,w,3) and the data bus (output of memory) as well as decoding the state of the machine and presenting displays of fetch defer and execute as well as run
 
+ma == mem)access
 
+ac exam goes to D_mus
+ac dep goes to acl
+stop goes to state machine
+Mreset goes to state machine and Dio
+stop goes to state machine
+mem step goes to state machine
+inst step goes to state machine
+exam goes to ma (loads console switches to pc)
+exam next goes to ma (increaments pc)
+deposit goes to ma  (writes console switches to me)
+deposit next goes to ma (writes consloe switches to mam  increaments pc)
+
+cont goes to state_machine
+
+program load  implements a section of code in front panel that loads 32 16 bit words into memory starting at 0
 
 
