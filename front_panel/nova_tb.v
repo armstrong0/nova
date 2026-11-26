@@ -81,6 +81,7 @@ nova UUT (
 
     $dumpfile("front.vcd");
     $dumpvars(0, UUT);
+    #1 csw <= 0;
     #1 AC0_exam <= 0;
     #1 AC1_exam <= 0;
     #1 AC2_exam <= 0;
@@ -103,8 +104,29 @@ nova UUT (
     #1 reset <= 0;
     #1 reset <= 1;
     #20 reset <= 0;
-    #1000; 
-    
+    #1000;
+
+    #10 csw <= 16'o12345; 
+    #1 AC0_dep <= 1;
+    #100 AC0_dep <=0;
+    #3000000 ;
+   
+    #10 csw <= 16'o01234; 
+    #1 AC1_dep <= 1;
+    #100 AC1_dep <=0;
+    #3000000 ;
+
+    #10 csw <= 16'o00123; 
+    #1 AC2_dep <= 1;
+    #100 AC2_dep <=0;
+    #3000000 ;
+    #10 csw <= 16'o00012; 
+    #1 AC3_dep <= 1;
+    #100 AC3_dep <=0;
+    #3000000 ;
+
+    #100 $finish;
+
     #3000000 Mreset <= 1;
     #100 Mreset <= 0;
     #3000010 start <= 1;

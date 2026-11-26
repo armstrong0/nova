@@ -49,6 +49,7 @@ module nova (
   wire [ 9:0] cntr;
   wire [15:0] baud_count;
   wire startd;
+  wire [4:0] state;
 
   MClock CLK (
       .reset(reset),
@@ -68,7 +69,8 @@ module nova (
   alc ALC (
       .reset(reset),
       .clk(clock),
-      .cSwitch(cSwitch),
+      .state (state),
+      .cSwitch(csw),
       .AC0_depd(AC0_depd),
       .AC1_depd(AC1_depd),
       .AC2_depd(AC2_depd),
@@ -142,6 +144,7 @@ module nova (
   state_machine SM (
       .reset(reset),
       .clk(clock),
+      .state (state),
       .trigger(trigger),
       .inst_step(inst_stepd),
       .memory_step(memory_stepd),

@@ -1,15 +1,15 @@
 [*]
 [*] GTKWave Analyzer v3.3.125 (w)1999-2025 BSI
-[*] Mon Nov 23 04:06:36 2026
+[*] Thu Nov 26 04:14:54 2026
 [*]
 [dumpfile] "/home/armstrong/Desktop/nova/front_panel/front.vcd"
-[dumpfile_mtime] "Mon Nov 23 04:06:07 2026"
-[dumpfile_size] 24655532
+[dumpfile_mtime] "Thu Nov 26 04:12:07 2026"
+[dumpfile_size] 41808686
 [savefile] "/home/armstrong/Desktop/nova/front_panel/panel.gtkw"
 [timestart] 0
 [size] 1920 1006
 [pos] -1 -1
-*-32.082832 6500000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-30.580433 6500000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] nova_tb.
 [treeopen] nova_tb.UUT.
 [sst_width] 263
@@ -47,10 +47,24 @@ nova_tb.UUT.stop
 nova_tb.UUT.stopd
 nova_tb.UUT.program_load
 nova_tb.UUT.program_loadd
-@23
-nova_tb.UUT.SM.state[4:0]
 @22
 nova_tb.UUT.FP.switchl[18:0]
 nova_tb.UUT.FP.switchr[18:0]
+@28
+nova_tb.UUT.trigger
+@22
+nova_tb.UUT.SM.state[4:0]
+@30
+nova_tb.UUT.csw[0:15]
+nova_tb.UUT.ALC.AC0[0:15]
+nova_tb.UUT.ALC.AC1[0:15]
+nova_tb.UUT.ALC.AC2[0:15]
+@31
+nova_tb.UUT.ALC.AC3[0:15]
+@28
+nova_tb.UUT.ALC.AC0_depd
+nova_tb.UUT.ALC.AC1_depd
+nova_tb.UUT.ALC.AC2_depd
+nova_tb.UUT.ALC.AC3_depd
 [pattern_trace] 1
 [pattern_trace] 0
