@@ -106,33 +106,49 @@ nova UUT (
     #20 reset <= 0;
     #1000;
 
-    #10 csw <= 16'o12345; 
+    #10 csw <= 16'o12345;
     #1 AC0_dep <= 1;
-    #100 AC0_dep <=0;
-    #3000000 ;
-   
-    #10 csw <= 16'o01234; 
-    #1 AC1_dep <= 1;
-    #100 AC1_dep <=0;
-    #3000000 ;
+    #100 AC0_dep <= 0;
+    #3000000;
+    #1 AC0_exam <= 1;
+    #100 AC0_exam <= 0;
+    #3000000;
 
-    #10 csw <= 16'o00123; 
+    #10 csw <= 16'o01234;
+    #1 AC1_dep <= 1;
+    #100 AC1_dep <= 0;
+    #3000000;
+    #1 AC1_exam <= 1;
+    #100 AC1_exam <= 0;
+    #3000000;
+
+    #10 csw <= 16'o00123;
     #1 AC2_dep <= 1;
-    #100 AC2_dep <=0;
-    #3000000 ;
-    #10 csw <= 16'o00012; 
+    #100 AC2_dep <= 0;
+    #3000000;
+    #1 AC2_exam <= 1;
+    #100 AC2_exam <= 0;
+    #3000000;
+
+
+
+    #10 csw <= 16'o00012;
     #1 AC3_dep <= 1;
-    #100 AC3_dep <=0;
-    #3000000 ;
+    #100 AC3_dep <= 0;
+    #3000000;
+    #1 AC3_exam <= 1;
+    #100 AC3_exam <= 0;
+    #3000000;
+
 
     #100 $finish;
 
     #3000000 Mreset <= 1;
     #100 Mreset <= 0;
     #3000010 start <= 1;
-    #100 start  <= 0;
+    #100 start <= 0;
 
-    #1000 $finish;   //XXXXXXXXXXXX
+    #1000 $finish;  //XXXXXXXXXXXX
     #3000000 cont <= 1;
     #100 cont <= 0;
 
@@ -149,18 +165,18 @@ nova UUT (
     #3000000 exam_next <= 1;
     #100 exam_next <= 0;
 
-    #3000000 memory_step  <= 1;
+    #3000000 memory_step <= 1;
     #100 memory_step <= 0;
 
     #3000000 inst_step <= 1;
     #100 inst_step <= 0;
-    
+
     #3000000 stop <= 1;
     #100 stop <= 0;
 
     #3000000 program_load <= 1;
     #100 program_load <= 0;
-    
+
 
     #1000000 $finish;
   end

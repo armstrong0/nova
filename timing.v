@@ -1,5 +1,5 @@
 
-parameter real baud_rate = 115200; //10 clocks per output 
+parameter real baud_rate = 115200;  //10 clocks per output 
 
 `define ONESTOP // one stop bit for all baud rates greater than 110
 `ifdef SIM

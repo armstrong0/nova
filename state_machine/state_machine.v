@@ -8,7 +8,7 @@ module state_machine (
     input start,
     input Mreset,
     input cont,
-    /* verilator lint_off ASCRANGE */ 
+    /* verilator lint_off ASCRANGE */
     input [0:14] instruction,
     input index,  // auto increment occuring
     output reg [4:0] state,
@@ -22,23 +22,21 @@ module state_machine (
 
   always @(posedge clk) begin
     if (reset) begin
-      state <= H0;
+      state  <= H0;
       run_ff <= 0;
     end else
       case (state)
 
         // fetch cycle
         F0: begin
-// NOTE should chck for single step here as  well
-          if (run_ff == 0)  begin
+          // NOTE should chck for single step here as  well
+          if (run_ff == 0) begin
             if (cont == 1) begin
-                state <= FW;
-                run_ff <= 1;
-            end    
-            else if (trigger == 1) state <= H0;
+              state  <= FW;
+              run_ff <= 1;
+            end else if (trigger == 1) state <= H0;
             else state <= F0;
-          end  
-	  else begin
+          end else begin
             state <= FW;
           end
         end
@@ -46,18 +44,18 @@ module state_machine (
         F1: begin
           run_ff <= 1;
         end
-        F2: state <= F3; 
-        F3:;
+        F2: state <= F3;
+        F3: ;
         D0: begin
-        if (~memory_step | cont) state <= D1;
-        else state <= D0;
-end
-       // DW:
-       // if (index == 1) state <= D1;
-      //  else state <= D3;
+          if (~memory_step | cont) state <= D1;
+          else state <= D0;
+        end
+        // DW:
+        // if (index == 1) state <= D1;
+        //  else state <= D3;
         D1: state <= D2;
         D2: state <= D3;
-        D3:;
+        D3: ;
 
         // execute cycle
         E0: begin
@@ -65,13 +63,13 @@ end
           else state <= E0;
         end
         EW: state <= E1;
-        E1: state <= E2; 
+        E1: state <= E2;
         E2: state <= E3;
         E3: begin
-            state <= F0;
-            if (stop == 1) run_ff <=0;
-            end
-	H0: if(trigger) state <= H1;
+          state <= F0;
+          if (stop == 1) run_ff <= 0;
+        end
+        H0: if (trigger) state <= H1;
         H1: state <= H2;
         H2: state <= H3;
         H3: state <= H0;

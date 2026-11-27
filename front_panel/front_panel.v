@@ -79,15 +79,15 @@ module front_panel (
       sw_active <= 1'b0;
       trig_state <= LATCH;
       fp_trigger <= 0;
-      triggerd <=0;
+      triggerd <= 0;
     end else begin
       case (trig_state)
         LATCH: begin
-          switchl[3:0]   <= switchl[3:0]   | {AC0_dep, AC1_dep, AC2_dep, AC3_dep};
-          switchl[7:4]   <= switchl[7:4]   | {AC0_exam, AC1_exam, AC2_exam, AC3_exam};
-	  switchl[11:8]  <= switchl[11:8]  | {Mreset, start, cont, deposit};
-	  switchl[15:12] <= switchl[15:12] | {deposit_next,exam, exam_next, memory_step}; 
-          switchl[18:16] <= switchl[18:16] | {inst_step,stop, program_load};
+          switchl[3:0]   <= switchl[3:0] | {AC0_dep, AC1_dep, AC2_dep, AC3_dep};
+          switchl[7:4]   <= switchl[7:4] | {AC0_exam, AC1_exam, AC2_exam, AC3_exam};
+          switchl[11:8]  <= switchl[11:8] | {Mreset, start, cont, deposit};
+          switchl[15:12] <= switchl[15:12] | {deposit_next, exam, exam_next, memory_step};
+          switchl[18:16] <= switchl[18:16] | {inst_step, stop, program_load};
 
           // latch inputs
           if (switchl == 0) trig_state <= LATCH;
@@ -97,22 +97,22 @@ module front_panel (
 
         end
         WAIT: begin
-          trig_state <= TRIG1;
-          {AC0_depd, AC1_depd, AC2_depd, AC3_depd}     <= switchl[3:0];
-          {AC0_examd, AC1_examd, AC2_examd, AC3_examd} <= switchl[7:4];
-          {Mresetd, startd, contd, depositd}           <= switchl[11:8];
-	  {deposit_nextd ,examd, exam_nextd, memory_stepd} <= switchl[15:12];
-	  {inst_stepd, stopd, program_loadd}           <= switchl[18:16];
-          switchr <= switchl;
-	  triggerd <= 1;
-          switchl <= 0;
+          trig_state                                       <= TRIG1;
+          {AC0_depd, AC1_depd, AC2_depd, AC3_depd}         <= switchl[3:0];
+          {AC0_examd, AC1_examd, AC2_examd, AC3_examd}     <= switchl[7:4];
+          {Mresetd, startd, contd, depositd}               <= switchl[11:8];
+          {deposit_nextd, examd, exam_nextd, memory_stepd} <= switchl[15:12];
+          {inst_stepd, stopd, program_loadd}               <= switchl[18:16];
+          switchr                                          <= switchl;
+          triggerd                                         <= 1;
+          switchl                                          <= 0;
         end
         TRIG1: begin
           trig_state <= TRIG2;
         end
         TRIG2: begin
           trig_state <= TRIG3;
-	  triggerd <= 0;
+          triggerd   <= 0;
           fp_trigger <= 1;
         end
         TRIG3: begin
@@ -124,25 +124,21 @@ module front_panel (
             trig_state <= REENABLE;
             fp_trigger <= 0;
             sw_active  <= 1'b0;
-            // {AC0_depd,AC1_depd,AC2_depd,AC3_depd}<= 0; 
-            //{AC0_examd,AC1_examd,AC2_examd,AC3_examd}<= 0;
-            //{Mresetd,startd, contd, depositd, deposit_nextd}<= 0; 
-            //{examd, exam_nextd, memory_stepd, inst_stepd,stopd, program_loadd}<= 0; 
-
             triggerd   <= 0;
           end else begin
             trig_state <= DELAY;
           end
           {AC0_depd, AC1_depd, AC2_depd, AC3_depd} <= 0;
-          {AC0_examd, AC1_examd, AC2_examd, AC3_examd} <= 0;
-  {Mresetd, startd, contd, depositd } <= 0;
-   {deposit_nextd,examd, exam_nextd, memory_stepd} <= 0;
-      {inst_stepd, stopd, program_loadd} <= 0;
+          {Mresetd, startd, contd, depositd} <= 0;
+          {deposit_nextd, examd, exam_nextd, memory_stepd} <= 0;
+          {inst_stepd, stopd, program_loadd} <= 0;
 
           triggerd <= 0;
 
         end
         REENABLE: begin
+
+          {AC0_examd, AC1_examd, AC2_examd, AC3_examd} <= 0;
           trig_state <= LATCH;
           fp_trigger <= 0;
         end

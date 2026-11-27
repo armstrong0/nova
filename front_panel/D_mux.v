@@ -18,7 +18,7 @@ module D_mux (
     if (reset) dDisplay <= 0;
     else if (AC0_exam == 1) dDisplay <= AC0;
     else if (AC1_exam == 1) dDisplay <= AC1;
-    else if (AC2_exam <= 1) dDisplay <= AC2;
+    else if (AC2_exam == 1) dDisplay <= AC2;
     else if (AC3_exam == 1) dDisplay <= AC3;
     else dDisplay <= mout;
   end

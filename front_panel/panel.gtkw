@@ -1,19 +1,19 @@
 [*]
 [*] GTKWave Analyzer v3.3.125 (w)1999-2025 BSI
-[*] Thu Nov 26 04:14:54 2026
+[*] Fri Nov 27 03:52:26 2026
 [*]
 [dumpfile] "/home/armstrong/Desktop/nova/front_panel/front.vcd"
-[dumpfile_mtime] "Thu Nov 26 04:12:07 2026"
-[dumpfile_size] 41808686
+[dumpfile_mtime] "Fri Nov 27 03:51:10 2026"
+[dumpfile_size] 85238677
 [savefile] "/home/armstrong/Desktop/nova/front_panel/panel.gtkw"
 [timestart] 0
 [size] 1920 1006
 [pos] -1 -1
-*-30.580433 6500000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-31.595884 7430000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] nova_tb.
 [treeopen] nova_tb.UUT.
 [sst_width] 263
-[signals_width] 134
+[signals_width] 150
 [sst_expanded] 1
 [sst_vpaned_height] 300
 @28
@@ -25,28 +25,7 @@ nova_tb.UUT.CLK.fp_cntr[9:0]
 @420
 nova_tb.UUT.CLK.sd_delay
 @28
-nova_tb.UUT.Mreset
 nova_tb.UUT.Mresetd
-nova_tb.UUT.start
-nova_tb.UUT.startd
-nova_tb.UUT.cont
-nova_tb.UUT.contd
-nova_tb.UUT.deposit
-nova_tb.UUT.depositd
-nova_tb.UUT.deposit_next
-nova_tb.UUT.deposit_nextd
-nova_tb.UUT.exam
-nova_tb.UUT.FP.examd
-nova_tb.UUT.exam_next
-nova_tb.UUT.exam_nextd
-nova_tb.UUT.memory_step
-nova_tb.UUT.memory_stepd
-nova_tb.UUT.inst_step
-nova_tb.UUT.inst_stepd
-nova_tb.UUT.stop
-nova_tb.UUT.stopd
-nova_tb.UUT.program_load
-nova_tb.UUT.program_loadd
 @22
 nova_tb.UUT.FP.switchl[18:0]
 nova_tb.UUT.FP.switchr[18:0]
@@ -56,15 +35,29 @@ nova_tb.UUT.trigger
 nova_tb.UUT.SM.state[4:0]
 @30
 nova_tb.UUT.csw[0:15]
-nova_tb.UUT.ALC.AC0[0:15]
-nova_tb.UUT.ALC.AC1[0:15]
-nova_tb.UUT.ALC.AC2[0:15]
-@31
-nova_tb.UUT.ALC.AC3[0:15]
 @28
 nova_tb.UUT.ALC.AC0_depd
-nova_tb.UUT.ALC.AC1_depd
-nova_tb.UUT.ALC.AC2_depd
-nova_tb.UUT.ALC.AC3_depd
+@30
+nova_tb.UUT.ALC.AC0[0:15]
+@28
+nova_tb.UUT.AC1_depd
+@30
+nova_tb.UUT.ALC.AC1[0:15]
+@28
+nova_tb.UUT.AC2_depd
+@30
+nova_tb.UUT.ALC.AC2[0:15]
+@28
+nova_tb.UUT.AC3_depd
+@30
+nova_tb.UUT.ALC.AC3[0:15]
+@28
+nova_tb.UUT.AC0_exam
+nova_tb.UUT.AC0_examd
+nova_tb.UUT.AC1_examd
+nova_tb.UUT.AC2_examd
+nova_tb.UUT.AC3_examd
+@30
+nova_tb.UUT.data_disp[0:15]
 [pattern_trace] 1
 [pattern_trace] 0

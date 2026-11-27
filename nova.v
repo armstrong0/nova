@@ -46,7 +46,7 @@ module nova (
   wire sd_reset;
   wire fp_cont;
   wire [9:0] SlowDiv, FastDiv;
-  wire [ 9:0] cntr;
+  wire [9:0] cntr;
   wire [15:0] baud_count;
   wire startd;
   wire [4:0] state;
@@ -69,7 +69,7 @@ module nova (
   alc ALC (
       .reset(reset),
       .clk(clock),
-      .state (state),
+      .state(state),
       .cSwitch(csw),
       .AC0_depd(AC0_depd),
       .AC1_depd(AC1_depd),
@@ -130,10 +130,10 @@ module nova (
   D_mux DM (
       .reset(reset),
       .clk(clock),
-      .AC0_exam(AC0_exam),
-      .AC1_exam(AC1_exam),
-      .AC2_exam(AC2_exam),
-      .AC3_exam(AC3_exam),
+      .AC0_exam(AC0_examd),
+      .AC1_exam(AC1_examd),
+      .AC2_exam(AC2_examd),
+      .AC3_exam(AC3_examd),
       .AC0(AC0),
       .AC1(AC1),
       .AC2(AC2),
@@ -144,7 +144,7 @@ module nova (
   state_machine SM (
       .reset(reset),
       .clk(clock),
-      .state (state),
+      .state(state),
       .trigger(trigger),
       .inst_step(inst_stepd),
       .memory_step(memory_stepd),
