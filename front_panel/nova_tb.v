@@ -106,6 +106,26 @@ nova UUT (
     #20 reset <= 0;
     #1000;
 
+    
+    #10 csw <= 16'o12345;
+    #1 exam <= 1;
+    #100 exam <= 0;
+    #3000000;
+
+ #10 csw <= 16'o2345;
+    #1 exam_next <= 1;
+    #100 exam_next <= 0;
+    #3000000;
+
+ #10 csw <= 16'o345;
+    #1 deposit_next <= 1;
+    #100 deposit_next <= 0;
+    #3000000;
+
+
+
+    #1000 $finish;
+
     #10 csw <= 16'o12345;
     #1 AC0_dep <= 1;
     #100 AC0_dep <= 0;

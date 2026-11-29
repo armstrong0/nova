@@ -5,6 +5,7 @@
 `include "../front_panel/front_panel.v"
 `include "../front_panel/D_mux.v"
 `include "../state_machine/state_machine.v"
+`include "../mem_access/mem_access.v"
 `include "../timing/MClock.v"
 `include "../alc/alc.v"
 
@@ -154,6 +155,18 @@ module nova (
       .Mreset(Mresetd),
       .instruction(instruction)
   );
+  mem_access MA (
+	  .reset (reset),
+	  .clk (clock),
+	  .exam (examd),
+	  .exam_next (exam_nextd),
+	  .deposit (depositd),
+	  .deposit_next (deposit_nextd),
+	  .state (state),
+	  .csw (csw),
+	  .address (addr)
+  );
+
 
 
 
