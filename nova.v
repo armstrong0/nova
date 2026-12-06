@@ -51,6 +51,8 @@ module nova (
   wire [15:0] baud_count;
   wire startd;
   wire [4:0] state;
+  wire [0:15] mout;
+  wire [0:14] instruction;
 
   MClock CLK (
       .reset(reset),
@@ -164,11 +166,12 @@ module nova (
 	  .deposit_next (deposit_nextd),
 	  .state (state),
 	  .csw (csw),
-	  .address (addr)
+	  .address (addr),
+	  .instruction (instruction),
+	  .mout (mout)
   );
 
-
-
+  
 
 endmodule
 

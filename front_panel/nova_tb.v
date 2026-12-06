@@ -80,6 +80,7 @@ nova UUT (
   initial begin
 
     $dumpfile("front.vcd");
+    $readmemh("zero.hex", UUT.MA.RAM.mem, 0,32767);
     $dumpvars(0, UUT);
     #1 csw <= 0;
     #1 AC0_exam <= 0;
