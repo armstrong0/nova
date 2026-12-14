@@ -1,15 +1,15 @@
 [*]
 [*] GTKWave Analyzer v3.3.125 (w)1999-2025 BSI
-[*] Sun Dec  6 04:26:48 2026
+[*] Sun Dec 13 03:49:14 2026
 [*]
 [dumpfile] "/home/armstrong/Desktop/nova/front_panel/front.vcd"
-[dumpfile_mtime] "Sun Dec  6 04:25:11 2026"
-[dumpfile_size] 31103304
+[dumpfile_mtime] "Sun Dec 13 03:47:30 2026"
+[dumpfile_size] 22699
 [savefile] "/home/armstrong/Desktop/nova/front_panel/panel.gtkw"
-[timestart] 0
+[timestart] 602500
 [size] 1920 1006
 [pos] -1 -1
-*-30.181108 1217000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-17.058016 1108400 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] nova_tb.
 [treeopen] nova_tb.UUT.
 [treeopen] nova_tb.UUT.MA.
@@ -36,45 +36,18 @@ nova_tb.UUT.trigger
 nova_tb.UUT.SM.state[4:0]
 @30
 nova_tb.UUT.csw[0:15]
-@28
-nova_tb.UUT.ALC.AC0_depd
-@30
-nova_tb.UUT.ALC.AC0[0:15]
-@28
-nova_tb.UUT.AC1_depd
-@30
-nova_tb.UUT.ALC.AC1[0:15]
-@28
-nova_tb.UUT.AC2_depd
-@30
-nova_tb.UUT.ALC.AC2[0:15]
-@28
-nova_tb.UUT.AC3_depd
-@30
-nova_tb.UUT.ALC.AC3[0:15]
-@28
-nova_tb.UUT.AC0_exam
-nova_tb.UUT.AC0_examd
-nova_tb.UUT.AC1_examd
-nova_tb.UUT.AC2_examd
-nova_tb.UUT.AC3_examd
-@31
 nova_tb.UUT.data_disp[0:15]
-@30
 nova_tb.UUT.MA.pc[0:14]
 @28
-nova_tb.UUT.examd
-nova_tb.UUT.exam_nextd
-nova_tb.UUT.deposit_nextd
-@22
-nova_tb.UUT.state[4:0]
-@28
-nova_tb.UUT.MA.deposit_next
-nova_tb.UUT.MA.exam_next
 nova_tb.UUT.MA.write_en
 @30
 nova_tb.UUT.MA.RAM.din[15:0]
 @22
 nova_tb.UUT.MA.RAM.dout[15:0]
+@28
+nova_tb.UUT.program_load
+nova_tb.UUT.program_loadd
+@22
+nova_tb.UUT.SM.pl_load[4:0]
 [pattern_trace] 1
 [pattern_trace] 0

@@ -155,6 +155,7 @@ module nova (
       .start(startd),
       .cont(contd),
       .Mreset(Mresetd),
+      .program_load (program_loadd),
       .instruction(instruction)
   );
   mem_access MA (

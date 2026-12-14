@@ -7,6 +7,7 @@ module state_machine (
     input stop,
     input start,
     input Mreset,
+    input program_load,
     input cont,
     /* verilator lint_off ASCRANGE */
     input [0:14] instruction,
@@ -16,6 +17,7 @@ module state_machine (
 );
 
   reg [4:0] next_state;
+  reg [4:0] pl_load;
 
   `include "../states.v"
 
@@ -23,6 +25,7 @@ module state_machine (
   always @(posedge clk) begin
     if (reset) begin
       state  <= H0;
+      pl_load <= 0;
       run_ff <= 0;
     end else
       case (state)
@@ -69,10 +72,20 @@ module state_machine (
           state <= F0;
           if (stop == 1) run_ff <= 0;
         end
-        H0: if (trigger) state <= H1;
-        H1: state <= H2;
+        H0: begin
+	     if (trigger) state <= H1;
+	     else if (pl_load) state <= H1;
+	end
+        H1:begin
+		if (program_load)
+		pl_load <= 31;
+		state <= H2;
+	end
         H2: state <= H3;
-        H3: state <= H0;
+        H3: begin
+		if (pl_load > 0) pl_load <= pl_load -1;
+		state <= H0;
+	end
 
 `ifdef RK8E
         // data break

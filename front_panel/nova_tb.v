@@ -1,6 +1,7 @@
 `define SIM
 `timescale 1 ns / 10 ps
 `define PULSE(arg) #1 ``arg <=1 ; #(20*clock_period) ``arg <= 0
+`define WAIT_FP wait(UUT.FP.sw_active == 0);
 
 
 module nova_tb;
@@ -80,8 +81,10 @@ nova UUT (
   initial begin
 
     $dumpfile("front.vcd");
-    $readmemh("zero.hex", UUT.MA.RAM.mem, 0,32767);
+    $readmemh("zero.hex", UUT.MA.RAM.mem, 0, 32767);
     $dumpvars(0, UUT);
+    #1 reset <= 1;  // assert reset do not de-assert until all input signals 
+    // are set
     #1 csw <= 0;
     #1 AC0_exam <= 0;
     #1 AC1_exam <= 0;
@@ -102,104 +105,93 @@ nova UUT (
     #1 memory_step <= 0;
     #1 inst_step <= 0;
     #1 program_load <= 0;
-    #1 reset <= 0;
-    #1 reset <= 1;
-    #20 reset <= 0;
+    # (10*clock_period)  reset <= 0;
     #1000;
+`define PL
+`ifdef PL   // test the program load
+     `PULSE(program_load);
+     #(200*clock_period);
+     $finish;
+`endif   
 
-    
     #10 csw <= 16'o12345;
     #1 exam <= 1;
     #100 exam <= 0;
-    #3000000;
 
- #10 csw <= 16'o2345;
+    `WAIT_FP
+    #300;
+    #10 csw <= 16'o2345;
     #1 exam_next <= 1;
     #100 exam_next <= 0;
-    #3000000;
+    `WAIT_FP
 
- #10 csw <= 16'o345;
+    #10 csw <= 16'o345;
     #1 deposit_next <= 1;
     #100 deposit_next <= 0;
-    #3000000;
+    `WAIT_FP
 
 
 
     #1000 $finish;
 
     #10 csw <= 16'o12345;
-    #1 AC0_dep <= 1;
-    #100 AC0_dep <= 0;
-    #3000000;
-    #1 AC0_exam <= 1;
-    #100 AC0_exam <= 0;
-    #3000000;
+    `PULSE(AC0_dep);
+    `WAIT_FP
+    `PULSE(AC0_exam);
+    `WAIT_FP
 
     #10 csw <= 16'o01234;
-    #1 AC1_dep <= 1;
-    #100 AC1_dep <= 0;
-    #3000000;
-    #1 AC1_exam <= 1;
-    #100 AC1_exam <= 0;
-    #3000000;
+    `PULSE(AC1_dep);
+    `WAIT_FP
+    `PULSE(AC1_exam);
+    `WAIT_FP
 
     #10 csw <= 16'o00123;
-    #1 AC2_dep <= 1;
-    #100 AC2_dep <= 0;
-    #3000000;
-    #1 AC2_exam <= 1;
-    #100 AC2_exam <= 0;
-    #3000000;
+    `PULSE(AC2_dep);
+    `WAIT_FP
+    `PULSE(AC2_exam);
+    `WAIT_FP
 
 
 
     #10 csw <= 16'o00012;
-    #1 AC3_dep <= 1;
-    #100 AC3_dep <= 0;
-    #3000000;
-    #1 AC3_exam <= 1;
-    #100 AC3_exam <= 0;
-    #3000000;
+    `PULSE(AC3_dep);
+    `WAIT_FP
+    `PULSE(AC3_exam);
+    `WAIT_FP
 
 
-    #100 $finish;
 
-    #3000000 Mreset <= 1;
-    #100 Mreset <= 0;
-    #3000010 start <= 1;
-    #100 start <= 0;
+    `PULSE(Mreset);
 
     #1000 $finish;  //XXXXXXXXXXXX
-    #3000000 cont <= 1;
-    #100 cont <= 0;
 
-    #3000000 deposit <= 1;
-    #100 deposit <= 0;
+    `PULSE(deposit);
 
-    #3000000 deposit_next <= 1;
-    #100 deposit_next <= 0;
+    `WAIT_FP
+    `PULSE(deposit_next);
 
+    `WAIT_FP
 
-    #3000000 exam <= 1;
-    #100 exam <= 0;
+    `PULSE(exam);
 
-    #3000000 exam_next <= 1;
-    #100 exam_next <= 0;
+    `WAIT_FP
+    `PULSE(exam_next};
 
-    #3000000 memory_step <= 1;
-    #100 memory_step <= 0;
+    `WAIT_FP
+    `PULSE( memory_step);
 
-    #3000000 inst_step <= 1;
-    #100 inst_step <= 0;
+    `WAIT_FP
+    `PULSE(inst_step);
 
-    #3000000 stop <= 1;
-    #100 stop <= 0;
+    `WAIT_FP
+    `PULSE(stop);
 
-    #3000000 program_load <= 1;
-    #100 program_load <= 0;
+    `WAIT_FP
+    `PULSE(program_load);
 
-
-    #1000000 $finish;
+    `WAIT_FP
+    #1000 $finish;
   end
 
 endmodule
